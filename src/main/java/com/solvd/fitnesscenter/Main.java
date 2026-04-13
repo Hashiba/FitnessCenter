@@ -3,6 +3,9 @@ package com.solvd.fitnesscenter;
 import com.solvd.fitnesscenter.collections.AssessmentMap;
 import com.solvd.fitnesscenter.collections.PlanQueue;
 import com.solvd.fitnesscenter.collections.Repository;
+import com.solvd.fitnesscenter.enums.ActivityLevel;
+import com.solvd.fitnesscenter.enums.FitnessGoal;
+import com.solvd.fitnesscenter.enums.MembershipType;
 import com.solvd.fitnesscenter.exceptions.InvalidAgeException;
 import com.solvd.fitnesscenter.exceptions.InvalidAssessmentDataException;
 import com.solvd.fitnesscenter.exceptions.InvalidPlanDurationException;
@@ -40,8 +43,8 @@ public class Main {
                     "123-456789",
                     79.5,
                     1.89,
-                    "moderate",
-                    "gain muscle"
+                    ActivityLevel.MODERATE,
+                    FitnessGoal.GAIN_MUSCLE
             );
 
             Receptionist receptionist = new Receptionist(
@@ -117,7 +120,7 @@ public class Main {
             );
 
             Membership membership = new Membership(
-                    "Premium",
+                    MembershipType.PREMIUM,
                     3,
                     50.0,
                     true
@@ -186,8 +189,8 @@ public class Main {
                     "555-1234",
                     80.0,
                     1.92,
-                    "high",
-                    "lose weight"
+                    ActivityLevel.HIGH,
+                    FitnessGoal.LOSE_WEIGHT
             );
 
             System.out.println("client.equals(anotherClient): " + client.equals(anotherClient));
@@ -208,7 +211,7 @@ public class Main {
             System.out.println();
 
             Membership anotherMembership = new Membership(
-                    "Premium",
+                    MembershipType.PREMIUM,
                     3,
                     50.0,
                     true

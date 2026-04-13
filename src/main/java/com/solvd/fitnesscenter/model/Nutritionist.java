@@ -48,15 +48,12 @@ public class Nutritionist extends Specialist implements DietManageable {
 
     @Override
     public int recommendDailyCalories(Client client) {
-        if (client.getFitnessGoal().equalsIgnoreCase("lose weight")) {
-            return 1800;
-        } else if (client.getFitnessGoal().equalsIgnoreCase("gain muscle")) {
-            return 2800;
-        } else if (client.getFitnessGoal().equalsIgnoreCase("improve endurance")) {
-            return 2400;
-        } else {
-            return 2200;
-        }
+        return switch (client.getFitnessGoal()) {
+            case LOSE_WEIGHT -> 1800;
+            case GAIN_MUSCLE -> 2800;
+            case IMPROVE_ENDURANCE -> 2400;
+            case GENERAL_FITNESS -> 2200;
+        };
     }
 
     public void displayNutritionistProfile() {

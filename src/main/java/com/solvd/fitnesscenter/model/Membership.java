@@ -1,17 +1,18 @@
 package com.solvd.fitnesscenter.model;
 
+import com.solvd.fitnesscenter.enums.MembershipType;
 import com.solvd.fitnesscenter.exceptions.InvalidPlanDurationException;
 import com.solvd.fitnesscenter.interfaces.Payable;
 
 public class Membership implements Payable {
-    private String membershipType;
+    private MembershipType membershipType;
     private int durationInMonths;
     private double monthlyFee;
     private boolean active;
 
     public static final double REGISTRATION_FEE = 25.0;
 
-    public Membership(String membershipType, int durationInMonths,
+    public Membership(MembershipType membershipType, int durationInMonths,
                       double monthlyFee, boolean active) {
         this.membershipType = membershipType;
         this.durationInMonths = durationInMonths;
@@ -19,8 +20,13 @@ public class Membership implements Payable {
         this.active = active;
     }
 
+    public Membership(String membershipType, int durationInMonths,
+                      double monthlyFee, boolean active) {
+        this(MembershipType.fromString(membershipType), durationInMonths, monthlyFee, active);
+    }
+
     // Getters
-    public String getMembershipType() {
+    public MembershipType getMembershipType() {
         return membershipType;
     }
 
@@ -37,7 +43,7 @@ public class Membership implements Payable {
     }
 
     // Setters
-    public void setMembershipType(String membershipType) {
+    public void setMembershipType(MembershipType membershipType) {
         this.membershipType = membershipType;
     }
 

@@ -1,0 +1,6 @@
+Word: ufo | Count: 0
+Word: ufo | Count: 0
+Word: ufo | Count: 0
+Word: fitness | Count: 5
+Word: help | Count: 1
+Word: people | Count: 2
