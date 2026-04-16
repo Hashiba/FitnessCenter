@@ -27,8 +27,8 @@ public class AssessmentMap<K, V> {
     }
 
     public void printEntries() {
-        for (Map.Entry<K, V> entry : records.entrySet()) {
-            System.out.println(entry.getKey() + " -> " + entry.getValue());
-        }
+        records.entrySet()
+                .stream()
+                .forEach(entry -> System.out.println(entry.getKey() + " -> " + entry.getValue()));
     }
 }

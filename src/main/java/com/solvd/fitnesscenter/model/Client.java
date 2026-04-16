@@ -1,13 +1,15 @@
 package com.solvd.fitnesscenter.model;
 
+import com.solvd.fitnesscenter.enums.ActivityLevel;
+import com.solvd.fitnesscenter.enums.FitnessGoal;
 import com.solvd.fitnesscenter.exceptions.InvalidAgeException;
 import com.solvd.fitnesscenter.interfaces.Registrable;
 
 public class Client extends Person implements Registrable {
     private double currentWeight;
     private double height;
-    private String activityLevel;
-    private String fitnessGoal;
+    private ActivityLevel activityLevel;
+    private FitnessGoal fitnessGoal;
 
     private static int totalClients = 0;
     public static final String FITNESS_CENTER_NAME = "Gold's Gym VENICE Fitness Center";
@@ -18,13 +20,21 @@ public class Client extends Person implements Registrable {
 
     public Client(String name, int age, String phoneNumber,
                   double currentWeight, double height,
-                  String activityLevel, String fitnessGoal) throws InvalidAgeException {
+                  ActivityLevel activityLevel, FitnessGoal fitnessGoal) throws InvalidAgeException {
         super(name, age, phoneNumber);
         this.currentWeight = currentWeight;
         this.height = height;
         this.activityLevel = activityLevel;
         this.fitnessGoal = fitnessGoal;
         totalClients++;
+    }
+
+    public Client(String name, int age, String phoneNumber,
+                  double currentWeight, double height,
+                  String activityLevel, String fitnessGoal) throws InvalidAgeException {
+        this(name, age, phoneNumber, currentWeight, height,
+                ActivityLevel.fromString(activityLevel),
+                FitnessGoal.fromString(fitnessGoal));
     }
 
     @Override
@@ -50,11 +60,11 @@ public class Client extends Person implements Registrable {
         return height;
     }
 
-    public String getActivityLevel() {
+    public ActivityLevel getActivityLevel() {
         return activityLevel;
     }
 
-    public String getFitnessGoal() {
+    public FitnessGoal getFitnessGoal() {
         return fitnessGoal;
     }
 
@@ -67,11 +77,11 @@ public class Client extends Person implements Registrable {
         this.height = height;
     }
 
-    public void setActivityLevel(String activityLevel) {
+    public void setActivityLevel(ActivityLevel activityLevel) {
         this.activityLevel = activityLevel;
     }
 
-    public void setFitnessGoal(String fitnessGoal) {
+    public void setFitnessGoal(FitnessGoal fitnessGoal) {
         this.fitnessGoal = fitnessGoal;
     }
 

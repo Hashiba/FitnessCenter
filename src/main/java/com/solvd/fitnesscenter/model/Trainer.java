@@ -50,13 +50,11 @@ public class Trainer extends Specialist implements Trainable {
 
     @Override
     public String recommendTrainingLevel(Client client) {
-        if (client.getActivityLevel().equalsIgnoreCase("low")) {
-            return "Beginner";
-        } else if (client.getActivityLevel().equalsIgnoreCase("moderate")) {
-            return "Intermediate";
-        } else {
-            return "Advanced";
-        }
+        return switch (client.getActivityLevel()) {
+            case LOW -> "Beginner";
+            case MODERATE -> "Intermediate";
+            case HIGH -> "Advanced";
+        };
     }
 
     public void displayTrainerProfile() {

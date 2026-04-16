@@ -3,11 +3,17 @@ package com.solvd.fitnesscenter;
 import com.solvd.fitnesscenter.collections.AssessmentMap;
 import com.solvd.fitnesscenter.collections.PlanQueue;
 import com.solvd.fitnesscenter.collections.Repository;
+import com.solvd.fitnesscenter.enums.ActivityLevel;
+import com.solvd.fitnesscenter.enums.FitnessGoal;
+import com.solvd.fitnesscenter.enums.MembershipType;
 import com.solvd.fitnesscenter.exceptions.InvalidAgeException;
 import com.solvd.fitnesscenter.exceptions.InvalidAssessmentDataException;
 import com.solvd.fitnesscenter.exceptions.InvalidPlanDurationException;
+import com.solvd.fitnesscenter.interfaces.ClientAction;
+import com.solvd.fitnesscenter.interfaces.ClientCondition;
 import com.solvd.fitnesscenter.interfaces.DietManageable;
 import com.solvd.fitnesscenter.interfaces.Payable;
+import com.solvd.fitnesscenter.interfaces.PlanFormatter;
 import com.solvd.fitnesscenter.interfaces.Trainable;
 import com.solvd.fitnesscenter.model.Client;
 import com.solvd.fitnesscenter.model.Employee;
@@ -23,6 +29,7 @@ import com.solvd.fitnesscenter.model.WorkoutPlan;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -30,6 +37,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import java.util.stream.Stream;
 
 public class Main {
     public static void main(String[] args) {
@@ -40,8 +48,8 @@ public class Main {
                     "123-456789",
                     79.5,
                     1.89,
-                    "moderate",
-                    "gain muscle"
+                    ActivityLevel.MODERATE,
+                    FitnessGoal.GAIN_MUSCLE
             );
 
             Receptionist receptionist = new Receptionist(
@@ -117,47 +125,45 @@ public class Main {
             );
 
             Membership membership = new Membership(
-                    "Premium",
+                    MembershipType.PREMIUM,
                     3,
                     50.0,
                     true
             );
 
             System.out.println("----- OBJECTS PRINTED WITH toString() -----");
-            System.out.println(client);
-            System.out.println(receptionist);
-            System.out.println(trainer);
-            System.out.println(nutritionist);
-            System.out.println(workoutPlan);
-            System.out.println(nutritionPlan);
-            System.out.println(assessment);
-            System.out.println(membership);
+            Stream.of(client, receptionist, trainer, nutritionist, workoutPlan, nutritionPlan, assessment, membership)
+                    .forEach(System.out::println);
             System.out.println();
 
             System.out.println("----- POLYMORPHISM EXAMPLE: EMPLOYEES -----");
             Employee[] employees = {receptionist, trainer, nutritionist};
 
-            for (Employee employee : employees) {
+            Arrays.stream(employees).forEach(employee -> {
                 System.out.println("Role: " + employee.getRole());
                 employee.performDuties();
                 System.out.println();
-            }
+            });
 
             System.out.println("----- POLYMORPHISM EXAMPLE: PLANS -----");
             Plan[] plans = {workoutPlan, nutritionPlan};
 
-            for (Plan plan : plans) {
-                System.out.println(plan);
-                System.out.println("Total cost for 3 months: $" + plan.calculateTotalCost(3));
-                System.out.println();
-            }
+            Arrays.stream(plans).forEach(plan -> {
+                try {
+                    System.out.println(plan);
+                    System.out.println("Total cost for 3 months: $" + plan.calculateTotalCost(3));
+                    System.out.println();
+                } catch (InvalidPlanDurationException e) {
+                    System.out.println("Error calculating plan cost: " + e.getMessage());
+                }
+            });
 
             System.out.println("----- POLYMORPHISM EXAMPLE: SPECIALISTS -----");
             Specialist[] specialists = {trainer, nutritionist};
 
-            for (Specialist specialist : specialists) {
-                System.out.println(specialist.getRole() + ": " + specialist.makeRecommendation(client));
-            }
+            Arrays.stream(specialists)
+                    .forEach(specialist ->
+                            System.out.println(specialist.getRole() + ": " + specialist.makeRecommendation(client)));
             System.out.println();
 
             System.out.println("----- INTERFACE POLYMORPHISM EXAMPLE -----");
@@ -172,10 +178,14 @@ public class Main {
 
             Payable[] payableServices = {workoutPlan, nutritionPlan, membership};
 
-            for (Payable service : payableServices) {
-                System.out.println("Service total cost for 3 months: $" +
-                        service.calculateTotalCost(3));
-            }
+            Arrays.stream(payableServices).forEach(service -> {
+                try {
+                    System.out.println("Service total cost for 3 months: $" +
+                            service.calculateTotalCost(3));
+                } catch (InvalidPlanDurationException e) {
+                    System.out.println("Error calculating service cost: " + e.getMessage());
+                }
+            });
             System.out.println();
 
             System.out.println("----- equals() AND hashCode() EXAMPLES -----");
@@ -186,8 +196,8 @@ public class Main {
                     "555-1234",
                     80.0,
                     1.92,
-                    "high",
-                    "lose weight"
+                    ActivityLevel.HIGH,
+                    FitnessGoal.LOSE_WEIGHT
             );
 
             System.out.println("client.equals(anotherClient): " + client.equals(anotherClient));
@@ -208,7 +218,7 @@ public class Main {
             System.out.println();
 
             Membership anotherMembership = new Membership(
-                    "Premium",
+                    MembershipType.PREMIUM,
                     3,
                     50.0,
                     true
@@ -268,33 +278,26 @@ public class Main {
                     ));
 
             System.out.println("Clients stored in ArrayList:");
-            for (Client currentClient : clientList) {
-                System.out.println(currentClient);
-            }
+            clientList.stream().forEach(System.out::println);
             System.out.println();
 
             System.out.println("Employees stored in LinkedList:");
-            for (Employee employee : employeeList) {
-                System.out.println(employee.getRole() + " - " + employee.getName());
-            }
+            employeeList.stream()
+                    .forEach(employee -> System.out.println(employee.getRole() + " - " + employee.getName()));
             System.out.println();
 
             System.out.println("Unique departments stored in HashSet:");
-            for (String department : departmentSet) {
-                System.out.println(department);
-            }
+            departmentSet.stream().forEach(System.out::println);
             System.out.println();
 
             System.out.println("Workout plans stored in ArrayDeque Queue:");
-            while (!workoutQueue.isEmpty()) {
-                System.out.println(workoutQueue.poll());
-            }
+            workoutQueue.stream().forEach(System.out::println);
             System.out.println();
 
             System.out.println("Assessments stored in HashMap:");
-            for (Map.Entry<String, FitnessAssessment> entry : assessmentMap.entrySet()) {
-                System.out.println(entry.getKey() + " -> " + entry.getValue());
-            }
+            assessmentMap.entrySet()
+                    .stream()
+                    .forEach(entry -> System.out.println(entry.getKey() + " -> " + entry.getValue()));
             System.out.println();
 
             System.out.println("----- GENERIC CLASSES EXAMPLE -----");
@@ -304,9 +307,7 @@ public class Main {
             clientRepository.add(anotherClient);
 
             System.out.println("Clients from generic Repository<T>:");
-            for (Client storedClient : clientRepository) {
-                System.out.println(storedClient);
-            }
+            clientRepository.getAll().stream().forEach(System.out::println);
             System.out.println();
 
             PlanQueue<WorkoutPlan> genericWorkoutQueue = new PlanQueue<>();
@@ -330,6 +331,49 @@ public class Main {
 
             System.out.println("Entries from generic AssessmentMap<K, V>:");
             assessmentRecords.printEntries();
+            System.out.println();
+
+            System.out.println("----- CUSTOM FUNCTIONAL INTERFACES WITH LAMBDAS -----");
+
+            ClientAction welcomeClient = currentClient ->
+                    System.out.println("Welcome to the fitness center, " + currentClient.getName() + "!");
+
+            ClientCondition muscleGainCheck = currentClient ->
+                    currentClient.getFitnessGoal() == FitnessGoal.GAIN_MUSCLE;
+
+            PlanFormatter planFormatter = currentPlan ->
+                    currentPlan.getClass().getSimpleName() + " costs $" + currentPlan.getMonthlyCost() + " per month.";
+
+            welcomeClient.execute(client);
+            System.out.println("Is " + client.getName() + " a muscle gain client? " + muscleGainCheck.test(client));
+            System.out.println(planFormatter.format(workoutPlan));
+            System.out.println(planFormatter.format(nutritionPlan));
+            System.out.println();
+
+            System.out.println("----- STREAM + LAMBDA EXAMPLES -----");
+
+            System.out.println("Clients whose goal is muscle gain:");
+            clientList.stream()
+                    .filter(muscleGainCheck::test)
+                    .map(Client::getName)
+                    .forEach(System.out::println);
+            System.out.println();
+
+            System.out.println("Formatted plan summaries:");
+            Arrays.stream(plans)
+                    .map(planFormatter::format)
+                    .forEach(System.out::println);
+            System.out.println();
+
+            long payableServicesCount = Arrays.stream(payableServices).count();
+            System.out.println("Total payable services counted with stream: " + payableServicesCount);
+            System.out.println();
+
+            boolean hasTrainingDepartment = employeeList.stream()
+                    .map(Employee::getDepartment)
+                    .anyMatch(department -> department.equals("Training"));
+
+            System.out.println("Is there any employee in Training department? " + hasTrainingDepartment);
             System.out.println();
 
             System.out.println("----- CUSTOM EXCEPTION TESTS -----");

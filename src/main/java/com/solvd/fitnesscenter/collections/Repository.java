@@ -32,9 +32,7 @@ public class Repository<T> implements Iterable<T> {
     }
 
     public void printAll() {
-        for (T item : items) {
-            System.out.println(item);
-        }
+        items.stream().forEach(System.out::println);
     }
 
     @Override
